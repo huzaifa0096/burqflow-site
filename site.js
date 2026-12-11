@@ -120,3 +120,44 @@
     } else if (wanted) play()
   }
 })()
+
+// installer published in parts: fetch them, join them and save one ZIP
+;(() => {
+  const button = document.querySelector('#download[data-parts]')
+  if (!button) return
+  const { file, parts, size } = button.dataset
+  const label = button.innerHTML
+  let busy = false
+  button.addEventListener('click', async (event) => {
+    event.preventDefault()
+    if (busy) return
+    busy = true
+    try {
+      const chunks = []
+      let got = 0
+      for (let i = 1; i <= Number(parts); i++) {
+        const reply = await fetch(`${file}.part${i}`)
+        if (!reply.ok) throw new Error(reply.status)
+        const reader = reply.body.getReader()
+        for (;;) {
+          const { done, value } = await reader.read()
+          if (done) break
+          chunks.push(value)
+          got += value.length
+          button.textContent = `Downloading ${Math.floor((got / size) * 100)}%`
+        }
+      }
+      if (got !== Number(size)) throw new Error('incomplete')
+      const link = document.createElement('a')
+      link.href = URL.createObjectURL(new Blob(chunks, { type: 'application/zip' }))
+      link.download = file.split('/').pop()
+      document.body.append(link)
+      link.click()
+      link.remove()
+      button.innerHTML = label
+    } catch {
+      button.textContent = 'Download failed. Click to try again'
+    }
+    busy = false
+  })
+})()
