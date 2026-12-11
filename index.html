@@ -13,7 +13,7 @@
   <meta name="theme-color" content="#070a12">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/favicon.png" type="image/png">
-  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
   <header class="top">
@@ -47,13 +47,11 @@
         <figure class="film" data-tilt id="video">
           <video muted loop playsinline preload="metadata" poster="assets/video/poster.jpg" width="1920" height="1080"
                  aria-label="Product video: how BurqFlow builds, tests and runs bots">
+            <source src="assets/video/burqflow-720p.mp4" type="video/mp4" media="(max-width: 760px)">
             <source src="assets/video/burqflow-1440p.mp4" type="video/mp4" media="(min-width: 1800px)">
             <source src="assets/video/burqflow-1080p.mp4" type="video/mp4">
           </video>
-          <div class="film__bar">
-            <button type="button" class="film__toggle">Play video</button>
-            <button type="button" class="film__full">Full screen</button>
-          </div>
+          <button type="button" class="film__play" aria-label="Play video" hidden></button>
         </figure>
         <noscript><p class="fine"><a href="assets/video/burqflow-1080p.mp4">Watch the product video</a></p></noscript>
       </div>
@@ -222,6 +220,6 @@
       <p class="legal">&copy; 2026 SystemON. Microsoft, Windows, Excel and Outlook are trademarks of Microsoft. UiPath and akaBot are trademarks of their owners. SystemON is not affiliated with them.</p>
     </div>
   </footer>
-  <script src="site.js?v=2" defer></script>
+  <script src="site.js?v=4" defer></script>
 </body>
 </html>

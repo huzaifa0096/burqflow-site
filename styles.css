@@ -91,6 +91,8 @@ section.block { padding: 110px 0 0; }
 .band { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; border: 1px solid var(--line); border-radius: 22px; padding: 48px; background: var(--bg-2); }
 
 .faq { max-width: 820px; }
+.menu { display: none; }
+.phone-note { display: none; }
 .faq details { border-bottom: 1px solid var(--line); }
 .faq summary { cursor: pointer; padding: 20px 40px 20px 0; font-weight: 600; font-size: 17px; list-style: none; position: relative; }
 .faq summary::-webkit-details-marker { display: none; }
@@ -134,6 +136,16 @@ code { font-family: 'Cascadia Code', ui-monospace, Consolas, monospace; font-siz
   .feature, .feature:nth-of-type(even), .band, .dl { grid-template-columns: minmax(0, 1fr); gap: 30px; }
   .feature:nth-of-type(even) .feature__text { order: 0; }
   .nav a:not(.btn) { display: none; }
+  .nav { margin-left: auto; }
+  .menu { display: grid; place-content: center; gap: 6px; width: 40px; height: 40px; margin-right: -8px; background: none; border: 0; cursor: pointer; }
+  .menu i { width: 20px; height: 2px; border-radius: 2px; background: var(--text); transition: transform 0.25s; }
+  .is-open .menu i:first-child { transform: translateY(4px) rotate(45deg); }
+  .is-open .menu i:last-child { transform: translateY(-4px) rotate(-45deg); }
+  .top .wrap { gap: 12px; }
+  .top.is-open { background: #070a12; }
+  .top.is-open .nav a:not(.btn) { display: block; padding: 15px 20px; font-size: 16px; color: var(--text); border-top: 1px solid var(--line); }
+  .top.is-open .nav { position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; align-items: stretch; gap: 0; margin: 0; background: #070a12; border-bottom: 1px solid var(--line-2); box-shadow: 0 30px 40px -20px #000; }
+  .top.is-open .nav .btn { display: none; }
 }
 @media (max-width: 620px) {
   .wrap { width: calc(100% - 36px); }
@@ -165,9 +177,10 @@ code { font-family: 'Cascadia Code', ui-monospace, Consolas, monospace; font-siz
 /* video */
 .film { position: relative; scroll-margin-top: 92px; margin-top: 32px; border-radius: 22px; border: 1px solid var(--line-2); background: var(--panel); overflow: hidden; box-shadow: 0 50px 110px -45px rgba(0, 0, 0, 0.9), 0 0 100px -50px rgba(34, 211, 238, 0.55); transform-origin: 50% 0; }
 .film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; cursor: pointer; }
-.film__bar { position: absolute; right: 14px; bottom: 14px; display: flex; gap: 8px; }
-.film__bar button { font: 600 13px var(--body); color: var(--text); background: rgba(7, 10, 18, 0.72); border: 1px solid var(--line-2); border-radius: 999px; padding: 8px 15px; cursor: pointer; backdrop-filter: blur(8px); }
-.film__bar button:hover { border-color: var(--cyan); }
+.film__play { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 76px; height: 76px; border-radius: 50%; border: 1px solid var(--line-2); background: rgba(7, 10, 18, 0.7); backdrop-filter: blur(8px); cursor: pointer; transition: border-color 0.2s, scale 0.2s; }
+.film__play::after { content: ''; position: absolute; left: 30px; top: 25px; border-block: 12px solid transparent; border-left: 20px solid var(--cyan); }
+.film__play:hover { border-color: var(--cyan); scale: 1.06; }
+.film__play[hidden] { display: none; }
 
 .reveal { opacity: 0; transform: translateY(34px); transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0ms), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0ms); }
 .reveal.is-in { opacity: 1; transform: none; }
@@ -183,11 +196,52 @@ code { font-family: 'Cascadia Code', ui-monospace, Consolas, monospace; font-siz
 
 @media (max-width: 620px) {
   .film { border-radius: 14px; margin-top: 40px; }
-  .film__bar { right: 8px; bottom: 8px; }
-  .film__bar button { font-size: 11px; padding: 5px 10px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .enter, .shine, .hero::before { animation: none; }
   .shine { background: none; color: var(--cyan); }
   .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* ── phones ─────────────────────────────────────────── */
+@media (max-width: 620px) {
+  body { -webkit-tap-highlight-color: transparent; }
+  .top { backdrop-filter: none; background: rgba(7, 10, 18, 0.96); }
+  .top .wrap { height: 62px; }
+  .hero { padding-top: 28px; }
+  .hero .eyebrow { font-size: 11px; letter-spacing: 0.13em; }
+  .hero h1 { font-size: clamp(33px, 9.6vw, 40px); }
+  .hero .lead { font-size: 16px; line-height: 1.55; margin-bottom: 22px; }
+  .actions { gap: 10px; }
+  .actions .btn { height: 50px; }
+  .actions .btn-ghost { width: auto; flex: 1 1 0; padding: 0 10px; font-size: 14px; }
+  .fine { font-size: 13px; margin-top: 14px; }
+
+  .film { margin: 28px -18px 0; border-radius: 0; border-width: 1px 0; }
+
+  .strip { margin-top: 44px; }
+  .strip ul { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 18px; padding: 22px 0; }
+
+  .head { margin-bottom: 36px; }
+  .feature { margin-bottom: 60px; }
+  /* zoom into the part of each screenshot that matters, so it can be read */
+  .feature .shot img { aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 40%; }
+  .feature .shot img[src*="properties"] { object-position: 100% 30%; }
+  .feature .shot img[src*="debugger"] { object-position: 0 100%; }
+  .feature .shot img[src*="monitor"] { aspect-ratio: auto; }
+
+  .card { padding: 22px; }
+  .cta { margin-top: 80px; padding: 48px 20px; }
+  footer { margin-top: 70px; }
+  .foot nav { gap: 4px 22px; }
+  .foot nav a { padding: 8px 0; }
+
+  .page { padding-top: 40px; }
+  .phone-note { display: block; margin-top: 24px; padding: 18px; border-radius: var(--radius); border: 1px solid rgba(34, 211, 238, 0.35); background: rgba(34, 211, 238, 0.06); color: var(--soft); font-size: 15px; }
+  .phone-note b { display: block; color: var(--text); }
+  .phone-note .btn { width: 100%; margin-top: 14px; }
+  .dl { margin-top: 24px; }
+  .dl .card { padding: 22px; }
+  .facts { grid-template-columns: 1fr; gap: 2px; }
+  .facts dd { margin-bottom: 12px; }
 }

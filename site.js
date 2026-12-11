@@ -16,7 +16,7 @@
       bar.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`
     }
     // the video frame lies back slightly and straightens as it comes into view
-    if (tilt && !calm) {
+    if (tilt && !calm && window.innerWidth > 620) {
       const top = tilt.getBoundingClientRect().top
       const p = Math.max(0, Math.min(1, (top - window.innerHeight * 0.12) / (window.innerHeight * 0.6)))
       tilt.style.transform = p ? `perspective(1600px) rotateX(${p * 9}deg) scale(${1 - p * 0.05})` : ''
@@ -54,30 +54,62 @@
     })
   })
 
-  // video: plays silently while visible, pauses when scrolled away or on request
+  // phone and tablet menu
+  const nav = document.querySelector('.nav')
+  if (nav && header) {
+    const menu = document.createElement('button')
+    menu.type = 'button'
+    menu.className = 'menu'
+    menu.setAttribute('aria-label', 'Menu')
+    menu.setAttribute('aria-expanded', 'false')
+    menu.innerHTML = '<i></i><i></i>'
+    const open = (state) => {
+      header.classList.toggle('is-open', state)
+      menu.setAttribute('aria-expanded', String(state))
+    }
+    menu.addEventListener('click', () => open(!header.classList.contains('is-open')))
+    nav.addEventListener('click', (e) => { if (e.target.closest('a')) open(false) })
+    document.addEventListener('click', (e) => { if (!header.contains(e.target)) open(false) })
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') open(false) })
+    nav.after(menu)
+  }
+
+  // video: plays silently while visible. No control bar: a click pauses or resumes,
+  // a tap on a phone opens it full screen, and a play mark shows only while paused.
   const video = document.querySelector('.film video')
   if (video) {
-    const button = document.querySelector('.film__toggle')
+    const mark = document.querySelector('.film__play')
+    const phone = () => window.matchMedia('(max-width: 620px)').matches
     let wanted = !calm
     const label = () => {
-      button.textContent = video.paused ? 'Play video' : 'Pause'
+      mark.hidden = !video.paused
     }
     const play = () => video.play().catch(() => label())
-    video.addEventListener('play', label)
-    video.addEventListener('pause', label)
-    button.addEventListener('click', () => {
+    // full screen, turned sideways on phones where the browser allows it
+    const full = () => {
+      wanted = true
+      play()
+      if (video.requestFullscreen) {
+        video.requestFullscreen().then(() => screen.orientation?.lock?.('landscape').catch(() => {})).catch(() => {})
+      } else video.webkitEnterFullscreen?.()
+    }
+    const press = () => {
+      if (phone() && !document.fullscreenElement) return full()
       wanted = video.paused
       wanted ? play() : video.pause()
-    })
-    video.addEventListener('click', () => button.click())
+    }
+    video.addEventListener('play', label)
+    video.addEventListener('pause', label)
+    video.addEventListener('click', press)
+    mark.addEventListener('click', press)
     // "Watch the video" starts it from the beginning
-    document.querySelector('.watch')?.addEventListener('click', () => {
+    document.querySelector('.watch')?.addEventListener('click', (e) => {
       wanted = true
       video.currentTime = 0
-      play()
-    })
-    document.querySelector('.film__full')?.addEventListener('click', () => {
-      (video.requestFullscreen || video.webkitEnterFullscreen)?.call(video)
+      if (phone()) {
+        e.preventDefault()
+        full()
+      } else play()
     })
     label()
     if ('IntersectionObserver' in window) {
