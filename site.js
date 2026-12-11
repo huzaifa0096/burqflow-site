@@ -133,11 +133,12 @@
     if (busy) return
     busy = true
     try {
-      const chunks = []
+      const saved = []
       let got = 0
       for (let i = 1; i <= Number(parts); i++) {
         const reply = await fetch(`${file}.part${i}`)
         if (!reply.ok) throw new Error(reply.status)
+        let chunks = []
         const reader = reply.body.getReader()
         for (;;) {
           const { done, value } = await reader.read()
@@ -146,10 +147,12 @@
           got += value.length
           button.textContent = `Downloading ${Math.floor((got / size) * 100)}%`
         }
+        saved.push(new Blob(chunks))
+        chunks = null
       }
       if (got !== Number(size)) throw new Error('incomplete')
       const link = document.createElement('a')
-      link.href = URL.createObjectURL(new Blob(chunks, { type: 'application/zip' }))
+      link.href = URL.createObjectURL(new Blob(saved, { type: 'application/zip' }))
       link.download = file.split('/').pop()
       document.body.append(link)
       link.click()
