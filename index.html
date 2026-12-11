@@ -13,7 +13,7 @@
   <meta name="theme-color" content="#070a12">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/favicon.png" type="image/png">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
   <header class="top">
@@ -21,8 +21,6 @@
     <div class="wrap">
       <a class="brand" href="./" aria-label="BurqFlow by SystemON, home">
         <img class="word" src="assets/wordmark.svg" alt="BurqFlow">
-        <span class="sep"></span>
-        <img class="company" src="assets/systemon.png" alt="SystemON">
       </a>
       <nav class="nav">
         <a href="#product">Product</a>
@@ -42,13 +40,14 @@
         <p class="lead enter" style="--d: 180ms">BurqFlow turns routine clicking, copying and reporting into bots. Drag steps onto a canvas or record what you do, then run it on a schedule.</p>
         <div class="actions enter" style="--d: 280ms">
           <a class="btn btn-primary" href="download.html">Download the free trial</a>
+          <a class="btn watch" href="#video">Watch the video</a>
           <a class="btn btn-ghost" href="mailto:info@systemon.co?subject=BurqFlow%20demo">Book a demo</a>
         </div>
         <p class="fine enter" style="--d: 360ms">14 days free. Windows 10 and 11. No account needed.</p>
-        <figure class="film" data-tilt>
+        <figure class="film" data-tilt id="video">
           <video muted loop playsinline preload="metadata" poster="assets/video/poster.jpg" width="1920" height="1080"
                  aria-label="Product video: how BurqFlow builds, tests and runs bots">
-            <source src="assets/video/burqflow-1440p.mp4" type="video/mp4" media="(min-width: 1400px)">
+            <source src="assets/video/burqflow-1440p.mp4" type="video/mp4" media="(min-width: 1800px)">
             <source src="assets/video/burqflow-1080p.mp4" type="video/mp4">
           </video>
           <div class="film__bar">
@@ -223,6 +222,6 @@
       <p class="legal">&copy; 2026 SystemON. Microsoft, Windows, Excel and Outlook are trademarks of Microsoft. UiPath and akaBot are trademarks of their owners. SystemON is not affiliated with them.</p>
     </div>
   </footer>
-  <script src="site.js" defer></script>
+  <script src="site.js?v=2" defer></script>
 </body>
 </html>

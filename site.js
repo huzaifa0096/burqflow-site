@@ -70,6 +70,12 @@
       wanted ? play() : video.pause()
     })
     video.addEventListener('click', () => button.click())
+    // "Watch the video" starts it from the beginning
+    document.querySelector('.watch')?.addEventListener('click', () => {
+      wanted = true
+      video.currentTime = 0
+      play()
+    })
     document.querySelector('.film__full')?.addEventListener('click', () => {
       (video.requestFullscreen || video.webkitEnterFullscreen)?.call(video)
     })
