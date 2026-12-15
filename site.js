@@ -121,46 +121,131 @@
   }
 })()
 
-// installer published in parts: fetch them, join them and save one ZIP
+// Installer published in parts: fetch several at once, keep every finished part on disk
+// (Cache Storage) and join them into one ZIP. After sleep, a lost connection or a closed
+// tab only the missing parts are fetched.
 ;(() => {
   const button = document.querySelector('#download[data-parts]')
   if (!button) return
-  const { file, parts, size } = button.dataset
+  const { file, size, sha, mirror } = button.dataset
+  const parts = Number(button.dataset.parts)
   const label = button.innerHTML
+  const note = document.createElement('p')
+  note.className = 'fine'
+  note.setAttribute('role', 'status')
+  const STORE = 'installer-parts'
+  // The host is slow per connection and a browser puts all requests to one site on one connection.
+  // Requests without credentials, and requests to the mirror, get connections of their own.
+  const LANES = [(url) => [url, {}], (url) => [url, { credentials: 'omit' }]]
+  if (mirror) LANES.push((url) => [mirror + url, {}])
+  const pause = (ms) => new Promise((done) => setTimeout(done, ms))
   let busy = false
-  button.addEventListener('click', async (event) => {
-    event.preventDefault()
-    if (busy) return
-    busy = true
+
+  async function open() {
     try {
-      const saved = []
+      const store = await caches.open(STORE)
+      for (const old of await store.keys()) if (!old.url.includes(file)) await store.delete(old) // older version
+      return store
+    } catch {
+      return null // private window: works, but cannot continue after closing the tab
+    }
+  }
+
+  async function part(store, url, count, lane) {
+    const kept = store && (await store.match(url))
+    if (kept) {
+      const blob = await kept.blob()
+      count(blob.size)
+      return blob
+    }
+    for (let attempt = 0; ; attempt++) {
+      const stop = new AbortController()
       let got = 0
-      for (let i = 1; i <= Number(parts); i++) {
-        const reply = await fetch(`${file}.part${i}`)
+      let timer
+      const alive = () => {
+        clearTimeout(timer)
+        timer = setTimeout(() => stop.abort(), 30000) // a connection that died during sleep never reports it
+      }
+      try {
+        alive()
+        const [address, options] = LANES[attempt ? attempt % 2 : lane](url) // after a failure: our own site
+        const reply = await fetch(address, { ...options, signal: stop.signal })
         if (!reply.ok) throw new Error(reply.status)
-        let chunks = []
+        const chunks = []
         const reader = reply.body.getReader()
         for (;;) {
           const { done, value } = await reader.read()
           if (done) break
+          alive()
           chunks.push(value)
           got += value.length
-          button.textContent = `Downloading ${Math.floor((got / size) * 100)}%`
+          count(value.length)
         }
-        saved.push(new Blob(chunks))
-        chunks = null
+        clearTimeout(timer)
+        const blob = new Blob(chunks)
+        if (store) await store.put(url, new Response(blob)).catch(() => {})
+        return blob
+      } catch (error) {
+        clearTimeout(timer)
+        count(-got)
+        if (attempt >= 40) throw error
+        note.textContent = 'Connection lost. Continuing automatically…'
+        await pause(Math.min(2000 * (attempt + 1), 15000))
       }
-      if (got !== Number(size)) throw new Error('incomplete')
+    }
+  }
+
+  button.addEventListener('click', async (event) => {
+    event.preventDefault()
+    if (busy) return
+    busy = true
+    button.after(note)
+    let lock
+    const awake = async () => {
+      try {
+        if (document.visibilityState === 'visible') lock = await navigator.wakeLock.request('screen')
+      } catch { /* not supported, or battery saver */ }
+    }
+    document.addEventListener('visibilitychange', awake)
+    awake()
+    try {
+      const store = await open()
+      const saved = []
+      let got = 0
+      let next = 0
+      const count = (bytes) => {
+        got += bytes
+        button.textContent = `Downloading ${Math.floor((got / size) * 100)}%`
+        if (bytes > 0) note.textContent = 'You can use other tabs. If the PC sleeps or the connection drops, it continues from here.'
+      }
+      count(0)
+      await Promise.all(Array.from({ length: LANES.length * 2 }, async (_, worker) => {
+        while (next < parts) {
+          const index = next++
+          saved[index] = await part(store, `${file}.part${index + 1}`, count, worker % LANES.length)
+        }
+      }))
+      const zip = new Blob(saved, { type: 'application/zip' })
+      const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', await zip.arrayBuffer()))
+      const hex = Array.from(digest, (byte) => byte.toString(16).padStart(2, '0')).join('')
+      if (zip.size !== Number(size) || hex !== sha) {
+        await caches.delete(STORE).catch(() => {})
+        throw new Error('incomplete')
+      }
       const link = document.createElement('a')
-      link.href = URL.createObjectURL(new Blob(saved, { type: 'application/zip' }))
+      link.href = URL.createObjectURL(zip)
       link.download = file.split('/').pop()
       document.body.append(link)
       link.click()
       link.remove()
       button.innerHTML = label
+      note.textContent = 'Saved to your Downloads folder.'
     } catch {
-      button.textContent = 'Download failed. Click to try again'
+      button.textContent = 'Continue download'
+      note.textContent = 'The download stopped. Click to continue from where it was.'
     }
+    document.removeEventListener('visibilitychange', awake)
+    lock?.release().catch(() => {})
     busy = false
   })
 })()
