@@ -131,7 +131,13 @@ code { font-family: 'Cascadia Code', ui-monospace, Consolas, monospace; font-siz
 .prose ul { padding-left: 20px; display: grid; gap: 8px; }
 .prose a { color: var(--cyan); }
 
+.plan { display: flex; flex-direction: column; }
+.plan h3 { font-size: 26px; }
+.plan .ticks { margin: 20px 0 26px; }
+.plan .btn { margin-top: auto; }
+.plans + .fine { text-align: center; }
 @media (max-width: 960px) {
+  .plans { grid-template-columns: minmax(0, 1fr); }
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .feature, .feature:nth-of-type(even), .band, .dl { grid-template-columns: minmax(0, 1fr); gap: 30px; }
   .feature:nth-of-type(even) .feature__text { order: 0; }
