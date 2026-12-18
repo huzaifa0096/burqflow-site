@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://burqflow.systemon.co/sitemap.xml
