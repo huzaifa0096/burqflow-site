@@ -243,3 +243,5 @@
 }
 .cert__by { justify-items: end; }
 .cert__by img { height: 2.3cqw; width: auto; padding-bottom: 0.9cqw; box-sizing: content-box; background: linear-gradient(90deg, rgba(11, 18, 32, 0.35), rgba(11, 18, 32, 0.35)) bottom / 100% 1px no-repeat; }
+.ac-film video { display: block; width: 100%; height: auto; background: #070b13; }
+.ac-film figcaption { padding: 12px 18px; font-size: 14px; color: var(--muted); background: var(--surface); }
