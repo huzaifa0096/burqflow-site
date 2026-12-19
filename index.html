@@ -154,6 +154,21 @@
       </div>
     </section>
 
+    <section class="block" id="unattended">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">Unattended robots</p>
+          <h2>Bots that keep working with nobody at the PC</h2>
+          <p class="lead">For robot PCs and virtual machines. Each setting is off until an administrator turns it on, on the Robots screen. The first two need an Unattended <a href="#licences">licence</a>.</p>
+        </div>
+        <div class="grid">
+          <div class="card"><h3>Signs in after a restart</h3><p>After updates or a power cut, Windows signs the robot user in by itself and BurqFlow starts with it, so schedules and jobs carry on. Windows keeps the password encrypted; BurqFlow does not store it.</p></div>
+          <div class="card"><h3>Close Remote Desktop, bots keep running</h3><p>Closing Remote Desktop normally locks Windows and stops bots that click and type. BurqFlow can hand the session back to the PC's own screen instead, so the bot carries on.</p></div>
+          <div class="card"><h3>Separate session (Picture-in-Picture)</h3><p>Keep using your PC while a bot clicks and types: it works on its own Windows desktop of the same user, in a window you can watch or put aside.</p></div>
+        </div>
+      </div>
+    </section>
+
     <section class="block" id="licences">
       <div class="wrap">
         <div class="head">
@@ -233,11 +248,23 @@
         </details>
         <details>
           <summary>Can bots run while the PC is locked?</summary>
-          <p>Bots for websites, Excel, files, email and databases can. Bots that use the mouse, keyboard or desktop applications need the PC to be unlocked. In both cases somebody must be signed in to Windows.</p>
+          <p>Bots for websites, Excel, files, email and databases can. Bots that use the mouse, keyboard or desktop applications need an unlocked Windows session. On a robot PC or virtual machine, BurqFlow can keep that session unlocked when Remote Desktop is closed and sign the robot user in again after a restart. See <a href="#unattended">Unattended robots</a>.</p>
         </details>
         <details>
           <summary>Can I run bots on many PCs from one place?</summary>
           <p>Yes. Turn on the Orchestrator on one PC and connect the others as robots with a connection code. From there you start jobs, set schedules, see every robot's state and read each log. Robots can share one work queue, and connections between the PCs are encrypted. The Orchestrator PC and each robot PC need an Unattended licence.</p>
+        </details>
+        <details>
+          <summary>If I close Remote Desktop to the robot VM, does the bot stop?</summary>
+          <p>Not when "Keep bots running when Remote Desktop is closed" is on. Windows then moves the session to the VM's own screen instead of locking it, and a screen step that is running at that moment waits a few seconds and carries on. Use it on robot PCs that nobody else can reach, because the desktop stays unlocked on that PC's own screen.</p>
+        </details>
+        <details>
+          <summary>Is it safe to let Windows sign in by itself?</summary>
+          <p>It uses Windows' own automatic sign-in, the same one Microsoft's Autologon tool sets up. The password is checked first and Windows keeps it encrypted; BurqFlow does not store or send it. Anyone who can restart that PC and see its screen gets that user's desktop, so use a dedicated robot user. Some company policies (a sign-in notice, smart cards) block automatic sign-in; your IT team can tell you.</p>
+        </details>
+        <details>
+          <summary>Can I keep working on my PC while a bot runs?</summary>
+          <p>Yes. Turn on the separate session (Picture-in-Picture) and bots that click and type run on their own desktop, in a window, while you use your mouse and keyboard as usual. It needs Windows 10 or 11 Pro or Enterprise, or Windows Server. Web, Excel, file and email bots never need the screen.</p>
         </details>
         <details>
           <summary>Does it support Java applications, SAP or Citrix?</summary>
