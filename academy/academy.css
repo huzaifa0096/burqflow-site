@@ -241,3 +241,5 @@
 @media (max-width: 620px) {
   .brand__sub { display: none; }
 }
+.cert__by { justify-items: end; }
+.cert__by img { height: 2.3cqw; width: auto; padding-bottom: 0.9cqw; box-sizing: content-box; background: linear-gradient(90deg, rgba(11, 18, 32, 0.35), rgba(11, 18, 32, 0.35)) bottom / 100% 1px no-repeat; }
