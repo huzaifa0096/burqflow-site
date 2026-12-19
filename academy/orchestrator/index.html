@@ -9,7 +9,7 @@
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="../../assets/favicon.png" type="image/png">
   <link rel="stylesheet" href="../../styles.css?v=7">
-  <link rel="stylesheet" href="../../academy/academy.css?v=1">
+  <link rel="stylesheet" href="../../academy/academy.css?v=2">
   <link rel="canonical" href="https://burqflow.systemon.co/academy/orchestrator/">
   <meta property="og:title" content="BurqFlow Robots and Orchestrator | BurqFlow Academy">
   <meta property="og:description" content="Schedule and trigger bots, watch runs, manage users and run bots on robot PCs and virtual machines from one Orchestrator.">
@@ -17,54 +17,93 @@
   <meta property="og:url" content="https://burqflow.systemon.co/academy/orchestrator/">
   <meta property="og:image" content="https://burqflow.systemon.co/assets/shots/designer.png?v=2">
 </head>
-<body data-root="../../">
+<body class="ac">
   <header class="top">
     <div class="wrap">
       <a class="brand" href="../.././" aria-label="BurqFlow by SystemON, home">
         <img class="word" src="../../assets/wordmark.svg" alt="BurqFlow">
+        <span class="brand__sub">Academy</span>
       </a>
       <nav class="nav">
-        <a href="../.././">Home</a>
-        <a href="../../academy/">Academy</a>
-        <a href="../../academy/verify.html">Verify a certificate</a>
+        <a href="../../academy/">Courses</a>
+        <a href="../../academy/#certificates">Certificates</a>
+        <a href="../../academy/verify.html">Verify</a>
+        <a href="../.././">Product</a>
         <a class="btn btn-primary" href="../../download.html">Download</a>
       </nav>
     </div>
   </header>
-  <main class="page academy">
+  <main class="ac-main">
 
-    <div class="wrap">
-      <p class="crumbs"><a href="../">Academy</a> / BurqFlow Robots and Orchestrator</p>
-      <div class="head">
-        <p class="eyebrow">Administrator · 75 minutes</p>
-        <h1>BurqFlow Robots and Orchestrator</h1>
-        <p class="lead">Schedule and trigger bots, watch runs, manage users and run bots on robot PCs and virtual machines from one Orchestrator.</p>
-        <p class="muted">People who run bots for a team: on schedules, on robot PCs and virtual machines.</p>
+    <div class="wrap ac-course-page">
+      <nav class="ac-crumbs" aria-label="Breadcrumb"><a href="../">Academy</a><span>/</span>BurqFlow Robots and Orchestrator</nav>
+      <div class="ac-split">
+        <div>
+          <p class="ac-kicker">Administrator</p>
+          <h1>BurqFlow Robots and Orchestrator</h1>
+          <p class="lead">Schedule and trigger bots, watch runs, manage users and run bots on robot PCs and virtual machines from one Orchestrator.</p>
+          <ol class="ac-lessons">
+          <li><a class="ac-lesson-row" href="schedules-triggers.html" data-lesson="orchestrator/schedules-triggers">
+            <span class="ac-dot">1</span>
+            <span class="ac-lesson-row__body"><b>Schedules and triggers</b><small>A bot starts by itself at set times or when something happens.</small></span>
+            <span class="ac-lesson-row__time">15 min</span>
+          </a></li>
+          <li><a class="ac-lesson-row" href="monitor-alerts.html" data-lesson="orchestrator/monitor-alerts">
+            <span class="ac-dot">2</span>
+            <span class="ac-lesson-row__body"><b>Watch runs and get alerts</b><small>You know when an unattended run fails, and why.</small></span>
+            <span class="ac-lesson-row__time">10 min</span>
+          </a></li>
+          <li><a class="ac-lesson-row" href="users-audit.html" data-lesson="orchestrator/users-audit">
+            <span class="ac-dot">3</span>
+            <span class="ac-lesson-row__body"><b>Users, roles and the audit log</b><small>Each person has their own account with only the rights they need.</small></span>
+            <span class="ac-lesson-row__time">10 min</span>
+          </a></li>
+          <li><a class="ac-lesson-row" href="orchestrator-robots.html" data-lesson="orchestrator/orchestrator-robots">
+            <span class="ac-dot">4</span>
+            <span class="ac-lesson-row__body"><b>Orchestrator and robot PCs</b><small>One PC sends bots to robot PCs and collects the results.</small></span>
+            <span class="ac-lesson-row__time">20 min</span>
+          </a></li>
+          <li><a class="ac-lesson-row" href="unattended-vm.html" data-lesson="orchestrator/unattended-vm">
+            <span class="ac-dot">5</span>
+            <span class="ac-lesson-row__body"><b>Unattended robots on a virtual machine</b><small>A robot VM keeps running bots after Remote Desktop is closed and after a restart.</small></span>
+            <span class="ac-lesson-row__time">20 min</span>
+          </a></li>
+            <li><a class="ac-lesson-row" href="quiz.html">
+              <span class="ac-dot"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 10.5 3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="ac-lesson-row__body"><b>Quiz and certificate</b><small>12 questions. Score 80% to get your certificate.</small></span>
+              <span class="ac-lesson-row__time">10 min</span>
+            </a></li>
+          </ol>
+        </div>
+        <aside class="ac-card">
+          <p class="ac-card__who">People who run bots for a team: on schedules, on robot PCs and virtual machines.</p>
+          <dl class="ac-facts">
+            <div><dt>Lessons</dt><dd>5</dd></div>
+            <div><dt>Time</dt><dd>1 h 15 min</dd></div>
+            <div><dt>Quiz</dt><dd>12 questions</dd></div>
+            <div><dt>Price</dt><dd>Free</dd></div>
+          </dl>
+          <div class="ac-meter"><span data-progress="orchestrator" data-total="5" data-bar><i></i></span><small class="ac-pct" data-progress="orchestrator" data-total="5"></small></div>
+          <a class="btn btn-primary" href="schedules-triggers.html">Start lesson 1</a>
+        </aside>
       </div>
-      <ol class="lessons">
-          <li><a href="schedules-triggers.html" data-lesson="orchestrator/schedules-triggers"><span class="n">1</span><span><b>Schedules and triggers</b><small>15 min · A bot starts by itself at set times or when something happens.</small></span></a></li>
-          <li><a href="monitor-alerts.html" data-lesson="orchestrator/monitor-alerts"><span class="n">2</span><span><b>Watch runs and get alerts</b><small>10 min · You know when an unattended run fails, and why.</small></span></a></li>
-          <li><a href="users-audit.html" data-lesson="orchestrator/users-audit"><span class="n">3</span><span><b>Users, roles and the audit log</b><small>10 min · Each person has their own account with only the rights they need.</small></span></a></li>
-          <li><a href="orchestrator-robots.html" data-lesson="orchestrator/orchestrator-robots"><span class="n">4</span><span><b>Orchestrator and robot PCs</b><small>20 min · One PC sends bots to robot PCs and collects the results.</small></span></a></li>
-          <li><a href="unattended-vm.html" data-lesson="orchestrator/unattended-vm"><span class="n">5</span><span><b>Unattended robots on a virtual machine</b><small>20 min · A robot VM keeps running bots after Remote Desktop is closed and after a restart.</small></span></a></li>
-          <li><a href="quiz.html"><span class="n">✓</span><span><b>Quiz and certificate</b><small>12 questions · pass mark 80%</small></span></a></li>
-      </ol>
-      <div class="actions left"><a class="btn btn-primary" href="schedules-triggers.html">Start the course</a></div>
     </div>
   </main>
   <footer>
     <div class="wrap">
       <div class="foot">
-        <div><img src="../../assets/wordmark.svg" alt="BurqFlow"><p>BurqFlow Academy, by SystemON.</p></div>
+        <div><img src="../../assets/wordmark.svg" alt="BurqFlow"><p>BurqFlow Academy is free and is run by SystemON.</p></div>
         <nav>
-          <a href="../../academy/">Academy</a>
+          <a href="../../academy/">Courses</a>
+          <a href="../../academy/verify.html">Verify a certificate</a>
           <a href="../../download.html">Download</a>
           <a href="../../privacy.html">Privacy</a>
           <a href="mailto:info@systemon.co?subject=BurqFlow%20Academy">info@systemon.co</a>
         </nav>
       </div>
+      <p class="legal">&copy; 2026 SystemON. BurqFlow is a product of SystemON.</p>
     </div>
   </footer>
-  <script src="../../academy/academy.js?v=1" defer></script>
+  <script src="../../academy/academy.js?v=2" defer></script>
 </body>
 </html>

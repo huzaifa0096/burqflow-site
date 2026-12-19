@@ -9,7 +9,7 @@
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="../../assets/favicon.png" type="image/png">
   <link rel="stylesheet" href="../../styles.css?v=7">
-  <link rel="stylesheet" href="../../academy/academy.css?v=1">
+  <link rel="stylesheet" href="../../academy/academy.css?v=2">
   <link rel="canonical" href="https://burqflow.systemon.co/academy/orchestrator/quiz.html">
   <meta property="og:title" content="BurqFlow Robots and Orchestrator quiz | BurqFlow Academy">
   <meta property="og:description" content="Quiz for the BurqFlow Robots and Orchestrator course.">
@@ -17,59 +17,69 @@
   <meta property="og:url" content="https://burqflow.systemon.co/academy/orchestrator/quiz.html">
   <meta property="og:image" content="https://burqflow.systemon.co/assets/shots/designer.png?v=2">
 </head>
-<body data-root="../../">
+<body class="ac">
   <header class="top">
     <div class="wrap">
       <a class="brand" href="../.././" aria-label="BurqFlow by SystemON, home">
         <img class="word" src="../../assets/wordmark.svg" alt="BurqFlow">
+        <span class="brand__sub">Academy</span>
       </a>
       <nav class="nav">
-        <a href="../.././">Home</a>
-        <a href="../../academy/">Academy</a>
-        <a href="../../academy/verify.html">Verify a certificate</a>
+        <a href="../../academy/">Courses</a>
+        <a href="../../academy/#certificates">Certificates</a>
+        <a href="../../academy/verify.html">Verify</a>
+        <a href="../.././">Product</a>
         <a class="btn btn-primary" href="../../download.html">Download</a>
       </nav>
     </div>
   </header>
-  <main class="page academy">
+  <main class="ac-main">
 
-    <div class="wrap prose">
-      <p class="crumbs"><a href="../">Academy</a> / <a href="./">BurqFlow Robots and Orchestrator</a> / Quiz</p>
-      <h1>BurqFlow Robots and Orchestrator: quiz</h1>
-      <p class="lead">12 questions. Score 80% or more to get your certificate of completion. You can try again as often as you like.</p>
-      <form class="quiz" data-course="orchestrator" data-title="BurqFlow Robots and Orchestrator" data-pass="80" data-answers='[0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0]'>
-        
-        <fieldset class="q"><legend>1. Which starts a bot when a file arrives in a folder?</legend><label><input type="radio" name="q1" value="0" required> A trigger</label><label><input type="radio" name="q1" value="1" required> A schedule</label><label><input type="radio" name="q1" value="2" required> A breakpoint</label></fieldset>
-        <fieldset class="q"><legend>2. Do schedules keep running when the BurqFlow window is closed?</legend><label><input type="radio" name="q2" value="0" required> Yes, BurqFlow works in the background</label><label><input type="radio" name="q2" value="1" required> No, the window must stay open</label><label><input type="radio" name="q2" value="2" required> Only on Sundays</label></fieldset>
-        <fieldset class="q"><legend>3. How do you hear about an unattended run that failed?</legend><label><input type="radio" name="q3" value="0" required> Failure Alerts by email</label><label><input type="radio" name="q3" value="1" required> The Variables window</label><label><input type="radio" name="q3" value="2" required> You cannot</label></fieldset>
-        <fieldset class="q"><legend>4. Which role can run bots but not change them?</legend><label><input type="radio" name="q4" value="0" required> Administrator</label><label><input type="radio" name="q4" value="1" required> Developer</label><label><input type="radio" name="q4" value="2" required> Operator</label></fieldset>
-        <fieldset class="q"><legend>5. Where do you see who deleted a bot?</legend><label><input type="radio" name="q5" value="0" required> Audit Log</label><label><input type="radio" name="q5" value="1" required> Run output</label><label><input type="radio" name="q5" value="2" required> Activities</label></fieldset>
-        <fieldset class="q"><legend>6. How does a robot PC join the Orchestrator?</legend><label><input type="radio" name="q6" value="0" required> With the connection code from the server</label><label><input type="radio" name="q6" value="1" required> By emailing SystemON</label><label><input type="radio" name="q6" value="2" required> It joins by itself</label></fieldset>
-        <fieldset class="q"><legend>7. What normally happens to the Windows session when Remote Desktop to a VM is closed?</legend><label><input type="radio" name="q7" value="0" required> It locks, and screen bots stop working</label><label><input type="radio" name="q7" value="1" required> It signs out</label><label><input type="radio" name="q7" value="2" required> Nothing</label></fieldset>
-        <fieldset class="q"><legend>8. Which setting keeps robots working after Windows updates restart the PC?</legend><label><input type="radio" name="q8" value="0" required> Sign in by itself after a restart</label><label><input type="radio" name="q8" value="1" required> Keep this PC awake</label><label><input type="radio" name="q8" value="2" required> Headless</label></fieldset>
-        <fieldset class="q"><legend>9. What does the separate session (Picture-in-Picture) give you?</legend><label><input type="radio" name="q9" value="0" required> Screen bots run in their own desktop while you keep working</label><label><input type="radio" name="q9" value="1" required> A second licence</label><label><input type="radio" name="q9" value="2" required> Faster Excel</label></fieldset>
-        <fieldset class="q"><legend>10. What is good practice for an unattended robot?</legend><label><input type="radio" name="q10" value="0" required> Its own Windows account on a PC or VM only the team can reach</label><label><input type="radio" name="q10" value="1" required> Your personal account on a shared PC</label><label><input type="radio" name="q10" value="2" required> No password</label></fieldset>
-        <fieldset class="q"><legend>11. Which licence includes the Orchestrator?</legend><label><input type="radio" name="q11" value="0" required> Unattended</label><label><input type="radio" name="q11" value="1" required> Attended</label><label><input type="radio" name="q11" value="2" required> Studio</label></fieldset>
-        <fieldset class="q"><legend>12. Two screen bots are due at the same time on one PC. What happens?</legend><label><input type="radio" name="q12" value="0" required> They take turns</label><label><input type="radio" name="q12" value="1" required> They share the mouse</label><label><input type="radio" name="q12" value="2" required> Both fail</label></fieldset>
-        <button class="btn btn-primary" type="submit">Check my answers</button>
-      </form>
-      <div class="result" hidden></div>
-      <noscript><p>The quiz needs JavaScript.</p></noscript>
+    <div class="wrap ac-lesson">
+      <aside class="ac-side">
+        <a class="ac-side__course" href="./">BurqFlow Robots and Orchestrator</a>
+        <ol class="ac-outline"><li><a href="schedules-triggers.html" data-lesson="orchestrator/schedules-triggers"><span class="ac-dot">1</span><span>Schedules and triggers</span></a></li><li><a href="monitor-alerts.html" data-lesson="orchestrator/monitor-alerts"><span class="ac-dot">2</span><span>Watch runs and get alerts</span></a></li><li><a href="users-audit.html" data-lesson="orchestrator/users-audit"><span class="ac-dot">3</span><span>Users, roles and the audit log</span></a></li><li><a href="orchestrator-robots.html" data-lesson="orchestrator/orchestrator-robots"><span class="ac-dot">4</span><span>Orchestrator and robot PCs</span></a></li><li><a href="unattended-vm.html" data-lesson="orchestrator/unattended-vm"><span class="ac-dot">5</span><span>Unattended robots on a virtual machine</span></a></li><li><a href="quiz.html" aria-current="page"><span class="ac-dot"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 10.5 3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Quiz and certificate</span></a></li></ol>
+      </aside>
+      <article class="ac-article">
+        <p class="ac-kicker">Quiz &nbsp;/&nbsp; 12 questions</p>
+        <h1>Check what you learned</h1>
+        <p class="ac-goal">Score 80% or more to get your certificate of completion. There is no time limit, and you can try again as often as you like.</p>
+        <form class="quiz" data-course="orchestrator" data-title="BurqFlow Robots and Orchestrator" data-pass="80" data-answers='[1, 1, 0, 1, 1, 0, 1, 1, 2, 2, 2, 2]'>
+          
+          <fieldset class="ac-q"><legend><span class="ac-q__n">01</span>Which starts a bot when a file arrives in a folder?</legend><div class="ac-q__options"><label><input type="radio" name="q1" value="0" required><span>A breakpoint</span></label><label><input type="radio" name="q1" value="1" required><span>A trigger</span></label><label><input type="radio" name="q1" value="2" required><span>A schedule</span></label></div></fieldset>
+          <fieldset class="ac-q"><legend><span class="ac-q__n">02</span>Do schedules keep running when the BurqFlow window is closed?</legend><div class="ac-q__options"><label><input type="radio" name="q2" value="0" required><span>No, the window must stay open</span></label><label><input type="radio" name="q2" value="1" required><span>Yes, BurqFlow works in the background</span></label><label><input type="radio" name="q2" value="2" required><span>Only while someone is signed in to BurqFlow</span></label></div></fieldset>
+          <fieldset class="ac-q"><legend><span class="ac-q__n">03</span>How do you hear about an unattended run that failed?</legend><div class="ac-q__options"><label><input type="radio" name="q3" value="0" required><span>Failure Alerts by email</span></label><label><input type="radio" name="q3" value="1" required><span>You cannot</span></label><label><input type="radio" name="q3" value="2" required><span>The Variables window</span></label></div></fieldset>
+          <fieldset class="ac-q"><legend><span class="ac-q__n">04</span>Which role can run bots but not change them?</legend><div class="ac-q__options"><label><input type="radio" name="q4" value="0" required><span>Developer</span></label><label><input type="radio" name="q4" value="1" required><span>Operator</span></label><label><input type="radio" name="q4" value="2" required><span>Administrator</span></label></div></fieldset>
+          <fieldset class="ac-q"><legend><span class="ac-q__n">05</span>Where do you see who deleted a bot?</legend><div class="ac-q__options"><label><input type="radio" name="q5" value="0" required><span>Activities</span></label><label><input type="radio" name="q5" value="1" required><span>Audit Log</span></label><label><input type="radio" name="q5" value="2" required><span>Run output</span></label></div></fieldset>
+          <fieldset class="ac-q"><legend><span class="ac-q__n">06</span>How does a robot PC join the Orchestrator?</legend><div class="ac-q__options"><label><input type="radio" name="q6" value="0" required><span>With the connection code from the server</span></label><label><input type="radio" name="q6" value="1" required><span>It joins by itself</span></label><label><input type="radio" name="q6" value="2" required><span>By emailing SystemON</span></label></div></fieldset>
+          <fieldset class="ac-q"><legend><span class="ac-q__n">07</span>What normally happens to the Windows session when Remote Desktop to a VM is closed?</legend><div class="ac-q__options"><label><input type="radio" name="q7" value="0" required><span>Nothing</span></label><label><input type="radio" name="q7" value="1" required><span>It locks, and screen bots stop working</span></label><label><input type="radio" name="q7" value="2" required><span>It signs out</span></label></div></fieldset>
+          <fieldset class="ac-q"><legend><span class="ac-q__n">08</span>Which setting keeps robots working after Windows updates restart the PC?</legend><div class="ac-q__options"><label><input type="radio" name="q8" value="0" required><span>Keep this PC awake</span></label><label><input type="radio" name="q8" value="1" required><span>Sign in by itself after a restart</span></label><label><input type="radio" name="q8" value="2" required><span>Headless</span></label></div></fieldset>
+          <fieldset class="ac-q"><legend><span class="ac-q__n">09</span>What does the separate session (Picture-in-Picture) give you?</legend><div class="ac-q__options"><label><input type="radio" name="q9" value="0" required><span>A second licence</span></label><label><input type="radio" name="q9" value="1" required><span>Faster Excel</span></label><label><input type="radio" name="q9" value="2" required><span>Screen bots run in their own desktop while you keep working</span></label></div></fieldset>
+          <fieldset class="ac-q"><legend><span class="ac-q__n">10</span>What is good practice for an unattended robot?</legend><div class="ac-q__options"><label><input type="radio" name="q10" value="0" required><span>Your personal account on a shared PC</span></label><label><input type="radio" name="q10" value="1" required><span>No password</span></label><label><input type="radio" name="q10" value="2" required><span>Its own Windows account on a PC or VM only the team can reach</span></label></div></fieldset>
+          <fieldset class="ac-q"><legend><span class="ac-q__n">11</span>Which licence includes the Orchestrator?</legend><div class="ac-q__options"><label><input type="radio" name="q11" value="0" required><span>Attended</span></label><label><input type="radio" name="q11" value="1" required><span>Studio</span></label><label><input type="radio" name="q11" value="2" required><span>Unattended</span></label></div></fieldset>
+          <fieldset class="ac-q"><legend><span class="ac-q__n">12</span>Two screen bots are due at the same time on one PC. What happens?</legend><div class="ac-q__options"><label><input type="radio" name="q12" value="0" required><span>Both fail</span></label><label><input type="radio" name="q12" value="1" required><span>They share the mouse</span></label><label><input type="radio" name="q12" value="2" required><span>They take turns</span></label></div></fieldset>
+          <button class="btn btn-primary" type="submit">See my score</button>
+        </form>
+        <div class="result" hidden></div>
+        <noscript><p>The quiz needs JavaScript.</p></noscript>
+      </article>
     </div>
   </main>
   <footer>
     <div class="wrap">
       <div class="foot">
-        <div><img src="../../assets/wordmark.svg" alt="BurqFlow"><p>BurqFlow Academy, by SystemON.</p></div>
+        <div><img src="../../assets/wordmark.svg" alt="BurqFlow"><p>BurqFlow Academy is free and is run by SystemON.</p></div>
         <nav>
-          <a href="../../academy/">Academy</a>
+          <a href="../../academy/">Courses</a>
+          <a href="../../academy/verify.html">Verify a certificate</a>
           <a href="../../download.html">Download</a>
           <a href="../../privacy.html">Privacy</a>
           <a href="mailto:info@systemon.co?subject=BurqFlow%20Academy">info@systemon.co</a>
         </nav>
       </div>
+      <p class="legal">&copy; 2026 SystemON. BurqFlow is a product of SystemON.</p>
     </div>
   </footer>
-  <script src="../../academy/academy.js?v=1" defer></script>
+  <script src="../../academy/academy.js?v=2" defer></script>
 </body>
 </html>

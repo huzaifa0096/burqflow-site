@@ -9,7 +9,7 @@
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="../../assets/favicon.png" type="image/png">
   <link rel="stylesheet" href="../../styles.css?v=7">
-  <link rel="stylesheet" href="../../academy/academy.css?v=1">
+  <link rel="stylesheet" href="../../academy/academy.css?v=2">
   <link rel="canonical" href="https://burqflow.systemon.co/academy/foundation/first-bot.html">
   <meta property="og:title" content="Your first bot - BurqFlow Foundation | BurqFlow Academy">
   <meta property="og:description" content="You build, run and save a bot that writes messages, counts and makes a decision.">
@@ -17,28 +17,35 @@
   <meta property="og:url" content="https://burqflow.systemon.co/academy/foundation/first-bot.html">
   <meta property="og:image" content="https://burqflow.systemon.co/assets/shots/designer.png?v=2">
 </head>
-<body data-root="../../">
+<body class="ac">
   <header class="top">
     <div class="wrap">
       <a class="brand" href="../.././" aria-label="BurqFlow by SystemON, home">
         <img class="word" src="../../assets/wordmark.svg" alt="BurqFlow">
+        <span class="brand__sub">Academy</span>
       </a>
       <nav class="nav">
-        <a href="../.././">Home</a>
-        <a href="../../academy/">Academy</a>
-        <a href="../../academy/verify.html">Verify a certificate</a>
+        <a href="../../academy/">Courses</a>
+        <a href="../../academy/#certificates">Certificates</a>
+        <a href="../../academy/verify.html">Verify</a>
+        <a href="../.././">Product</a>
         <a class="btn btn-primary" href="../../download.html">Download</a>
       </nav>
     </div>
   </header>
-  <main class="page academy">
+  <main class="ac-main">
 
-    <div class="wrap lesson" data-lesson="foundation/first-bot">
-      <p class="crumbs"><a href="../">Academy</a> / <a href="./">BurqFlow Foundation</a> / Lesson 3 of 6</p>
-      <article class="prose">
+    <div class="wrap ac-lesson" data-lesson="foundation/first-bot">
+      <aside class="ac-side">
+        <a class="ac-side__course" href="./">BurqFlow Foundation</a>
+        <ol class="ac-outline"><li><a href="install.html" data-lesson="foundation/install"><span class="ac-dot">1</span><span>Install BurqFlow and sign in</span></a></li><li><a href="tour.html" data-lesson="foundation/tour"><span class="ac-dot">2</span><span>A tour of the designer</span></a></li><li><a href="first-bot.html" data-lesson="foundation/first-bot" aria-current="page"><span class="ac-dot">3</span><span>Your first bot</span></a></li><li><a href="variables.html" data-lesson="foundation/variables"><span class="ac-dot">4</span><span>Variables and expressions</span></a></li><li><a href="excel-files.html" data-lesson="foundation/excel-files"><span class="ac-dot">5</span><span>Excel and files</span></a></li><li><a href="run-debug.html" data-lesson="foundation/run-debug"><span class="ac-dot">6</span><span>Run, debug and fix</span></a></li><li><a href="quiz.html"><span class="ac-dot"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 10.5 3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Quiz and certificate</span></a></li></ol>
+      </aside>
+      <article class="ac-article">
+        <p class="ac-kicker">Lesson 3 of 6 &nbsp;/&nbsp; 15 min</p>
         <h1>Your first bot</h1>
-        <p class="goal"><b>You will:</b> You build, run and save a bot that writes messages, counts and makes a decision. <span class="muted">· 15 min</span></p>
+        <p class="ac-goal">You build, run and save a bot that writes messages, counts and makes a decision.</p>
         
+        <div class="ac-prose">
         <ol class="steps">
   <li>Click <b>New</b>. Name the bot <b>My first bot</b> in the box at the bottom.</li>
   <li>Drag a <b>Log</b> step onto the bot. In Properties, set <b>message</b> to <code>Hello from my first bot</code>.</li>
@@ -49,29 +56,31 @@
   <li>Click <b>Save</b>. Your bot is now in <b>Open</b> and on the Monitor tab.</li>
 </ol>
 <p><b>Check bot</b> looks for mistakes, such as a step with a required setting left empty, before you run.</p>
-        <div class="try"><b>Try it</b><p>Change count to 1 and run again. Which branch of the If runs now?</p></div>
-        <h2>Remember</h2>
-        <ul class="ticks"><li>A bot is a list of steps that run from top to bottom.</li><li>For Each repeats the steps inside it; If chooses between two branches.</li><li>Save keeps earlier versions, so a change can be undone.</li></ul>
+        </div>
+        <div class="ac-try"><p class="ac-kicker">Your turn</p><p>Change count to 1 and run again. Which branch of the If runs now?</p></div>
+        <div class="ac-points"><h2>In short</h2><ul><li>A bot is a list of steps that run from top to bottom.</li><li>For Each repeats the steps inside it; If chooses between two branches.</li><li>Save keeps earlier versions, so a change can be undone.</li></ul></div>
+        <nav class="ac-pager">
+          <a href="tour.html"><small>Previous</small>A tour of the designer</a>
+          <a class="ac-pager__next" data-done href="variables.html"><small>Next</small>Variables and expressions</a>
+        </nav>
       </article>
-      <div class="pager">
-        <a class="btn btn-ghost" href="tour.html">Previous</a>
-        <a class="btn btn-primary" data-done href="variables.html">Next: Variables and expressions</a>
-      </div>
     </div>
   </main>
   <footer>
     <div class="wrap">
       <div class="foot">
-        <div><img src="../../assets/wordmark.svg" alt="BurqFlow"><p>BurqFlow Academy, by SystemON.</p></div>
+        <div><img src="../../assets/wordmark.svg" alt="BurqFlow"><p>BurqFlow Academy is free and is run by SystemON.</p></div>
         <nav>
-          <a href="../../academy/">Academy</a>
+          <a href="../../academy/">Courses</a>
+          <a href="../../academy/verify.html">Verify a certificate</a>
           <a href="../../download.html">Download</a>
           <a href="../../privacy.html">Privacy</a>
           <a href="mailto:info@systemon.co?subject=BurqFlow%20Academy">info@systemon.co</a>
         </nav>
       </div>
+      <p class="legal">&copy; 2026 SystemON. BurqFlow is a product of SystemON.</p>
     </div>
   </footer>
-  <script src="../../academy/academy.js?v=1" defer></script>
+  <script src="../../academy/academy.js?v=2" defer></script>
 </body>
 </html>

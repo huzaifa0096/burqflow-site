@@ -25,12 +25,15 @@
   document.querySelectorAll('a[data-lesson]').forEach(function (link) {
     if (data.done[link.getAttribute('data-lesson')]) link.classList.add('is-done');
   });
-  document.querySelectorAll('[data-progress]').forEach(function (bar) {
-    var course = bar.getAttribute('data-progress') + '/';
-    var total = +bar.getAttribute('data-total');
-    var count = Object.keys(data.done).filter(function (k) { return k.indexOf(course) === 0; }).length;
-    bar.querySelector('i').style.width = Math.min(100, Math.round(count / total * 100)) + '%';
-    if (data.certs[bar.getAttribute('data-progress')]) bar.classList.add('is-certified');
+  document.querySelectorAll('[data-progress]').forEach(function (node) {
+    var slug = node.getAttribute('data-progress');
+    var total = +node.getAttribute('data-total');
+    var count = Object.keys(data.done).filter(function (k) { return k.indexOf(slug + '/') === 0; }).length;
+    var pct = Math.min(100, Math.round(count / total * 100));
+    if (node.hasAttribute('data-bar')) { node.querySelector('i').style.width = pct + '%'; return; }
+    if (data.certs[slug]) { node.textContent = 'Certificate earned'; node.classList.add('is-started'); }
+    else if (count) { node.textContent = pct + '% done'; node.classList.add('is-started'); }
+    else node.textContent = node.closest('.ac-meter') ? 'Not started yet' : '';
   });
 
   function el(tag, text, cls) {
@@ -58,7 +61,7 @@
     quiz.addEventListener('submit', function (event) {
       event.preventDefault();
       var right = 0;
-      quiz.querySelectorAll('fieldset.q').forEach(function (set, i) {
+      quiz.querySelectorAll('.ac-q').forEach(function (set, i) {
         var picked = set.querySelector('input:checked');
         var ok = picked && +picked.value === answers[i];
         if (ok) right++;
@@ -68,20 +71,20 @@
       var score = Math.round(right / answers.length * 100);
       result.hidden = false;
       result.textContent = '';
-      result.appendChild(el('h2', 'You scored ' + score + '% (' + right + ' of ' + answers.length + ')'));
+      result.appendChild(el('h2', score + '%, ' + right + ' of ' + answers.length + ' right'));
       if (score < pass) {
-        result.appendChild(el('p', 'The pass mark is ' + pass + '%. The questions marked in red need another look: go back over those lessons and try again.'));
+        result.appendChild(el('p', 'You need ' + pass + '% for the certificate. The questions in red are the ones to look at again. Read those lessons once more, then have another go.'));
         result.className = 'result is-low';
         result.scrollIntoView({ behavior: 'smooth' });
         return;
       }
       result.className = 'result is-pass';
-      result.appendChild(el('p', 'Well done, you passed. Type your name as it should appear on your certificate.'));
+      result.appendChild(el('p', 'You passed. Type your name the way it should appear on your certificate.'));
       var form = el('form', '', 'name-form');
       var input = el('input');
       input.name = 'name'; input.required = true; input.maxLength = 80; input.placeholder = 'Your full name';
       input.value = data.name || '';
-      var button = el('button', 'Get my certificate', 'btn btn-primary');
+      var button = el('button', 'Create my certificate', 'btn btn-primary');
       form.appendChild(input); form.appendChild(button);
       result.appendChild(form);
       form.addEventListener('submit', function (e2) {
@@ -110,8 +113,9 @@
       cert.hidden = false;
       document.title = 'Certificate - ' + found.name + ' - ' + found.course;
     } else {
-      document.querySelector('.none').hidden = false;
-      document.querySelector('.cert-tools .btn-primary').hidden = true;
+      document.querySelector('.ac-empty').hidden = false;
+      document.querySelector('.ac-cert-tools').hidden = true;
+      document.querySelector('.ac-note').hidden = true;
     }
   }
 
@@ -142,7 +146,7 @@
         if (parts.length !== 2) throw new Error();
         body = bytes(parts[0]); sig = bytes(parts[1]);
       } catch (e) {
-        return show(false, 'This is not a certificate code', ['Check that you copied the whole code.']);
+        return show(false, 'That is not a certificate code', ['Check that the whole code was copied, from the first character to the last.']);
       }
       if (!crypto.subtle) return show(false, 'This browser cannot check certificates', ['Open this page over https in an up-to-date browser.']);
       var context = new TextEncoder().encode('burqflow-certificate-v1\n');
@@ -151,9 +155,9 @@
       crypto.subtle.importKey('raw', bytes(keyText), { name: 'Ed25519' }, false, ['verify'])
         .then(function (k) { return crypto.subtle.verify({ name: 'Ed25519' }, k, sig, message); })
         .then(function (ok) {
-          if (!ok) return show(false, 'Not valid', ['This certificate was not issued by SystemON, or it has been changed.']);
+          if (!ok) return show(false, 'Not a valid certificate', ['SystemON did not issue this certificate, or something in it was changed after it was issued.']);
           var c = JSON.parse(new TextDecoder().decode(body));
-          show(true, 'Valid certificate', [c.name + ' is a ' + c.title + '.',
+          show(true, 'This certificate is real', [c.name + ' is a ' + c.title + '.',
             'Issued by SystemON on ' + new Date(c.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) + '. Certificate number ' + c.id + '.']);
         }, function () {
           show(false, 'This browser cannot check certificates', ['Use an up-to-date Chrome, Edge, Firefox or Safari.']);

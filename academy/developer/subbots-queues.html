@@ -9,7 +9,7 @@
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="../../assets/favicon.png" type="image/png">
   <link rel="stylesheet" href="../../styles.css?v=7">
-  <link rel="stylesheet" href="../../academy/academy.css?v=1">
+  <link rel="stylesheet" href="../../academy/academy.css?v=2">
   <link rel="canonical" href="https://burqflow.systemon.co/academy/developer/subbots-queues.html">
   <meta property="og:title" content="Sub-bots and work queues - BurqFlow Developer | BurqFlow Academy">
   <meta property="og:description" content="You split a large process into small bots and share work through a queue.">
@@ -17,28 +17,35 @@
   <meta property="og:url" content="https://burqflow.systemon.co/academy/developer/subbots-queues.html">
   <meta property="og:image" content="https://burqflow.systemon.co/assets/shots/designer.png?v=2">
 </head>
-<body data-root="../../">
+<body class="ac">
   <header class="top">
     <div class="wrap">
       <a class="brand" href="../.././" aria-label="BurqFlow by SystemON, home">
         <img class="word" src="../../assets/wordmark.svg" alt="BurqFlow">
+        <span class="brand__sub">Academy</span>
       </a>
       <nav class="nav">
-        <a href="../.././">Home</a>
-        <a href="../../academy/">Academy</a>
-        <a href="../../academy/verify.html">Verify a certificate</a>
+        <a href="../../academy/">Courses</a>
+        <a href="../../academy/#certificates">Certificates</a>
+        <a href="../../academy/verify.html">Verify</a>
+        <a href="../.././">Product</a>
         <a class="btn btn-primary" href="../../download.html">Download</a>
       </nav>
     </div>
   </header>
-  <main class="page academy">
+  <main class="ac-main">
 
-    <div class="wrap lesson" data-lesson="developer/subbots-queues">
-      <p class="crumbs"><a href="../">Academy</a> / <a href="./">BurqFlow Developer</a> / Lesson 6 of 6</p>
-      <article class="prose">
+    <div class="wrap ac-lesson" data-lesson="developer/subbots-queues">
+      <aside class="ac-side">
+        <a class="ac-side__course" href="./">BurqFlow Developer</a>
+        <ol class="ac-outline"><li><a href="web.html" data-lesson="developer/web"><span class="ac-dot">1</span><span>Automate a website</span></a></li><li><a href="desktop.html" data-lesson="developer/desktop"><span class="ac-dot">2</span><span>Automate a Windows application</span></a></li><li><a href="recorder.html" data-lesson="developer/recorder"><span class="ac-dot">3</span><span>Record a bot</span></a></li><li><a href="errors.html" data-lesson="developer/errors"><span class="ac-dot">4</span><span>Handle errors and retries</span></a></li><li><a href="secrets-login.html" data-lesson="developer/secrets-login"><span class="ac-dot">5</span><span>Passwords, sign-in and codes</span></a></li><li><a href="subbots-queues.html" data-lesson="developer/subbots-queues" aria-current="page"><span class="ac-dot">6</span><span>Sub-bots and work queues</span></a></li><li><a href="quiz.html"><span class="ac-dot"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 10.5 3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Quiz and certificate</span></a></li></ol>
+      </aside>
+      <article class="ac-article">
+        <p class="ac-kicker">Lesson 6 of 6 &nbsp;/&nbsp; 20 min</p>
         <h1>Sub-bots and work queues</h1>
-        <p class="goal"><b>You will:</b> You split a large process into small bots and share work through a queue. <span class="muted">· 20 min</span></p>
+        <p class="ac-goal">You split a large process into small bots and share work through a queue.</p>
         
+        <div class="ac-prose">
         <p><b>Run Workflow</b> runs another saved bot as one step. Pass values in <b>variables</b>; its final variables come back in <code>${subflow}</code>. Keep one job per bot, such as “sign in” or “enter one order”, and reuse them.</p>
 <p>A <b>work queue</b> holds items waiting to be done:</p>
 <ol class="steps">
@@ -47,29 +54,31 @@
   <li>Failed items can be tried again. Items with a higher priority go first.</li>
 </ol>
 <p>Several robots can take items from the same queue, so the work is shared and no item is done twice.</p>
-        <div class="try"><b>Try it</b><p>Split your order bot in two: one bot fills the queue, the other processes it.</p></div>
-        <h2>Remember</h2>
-        <ul class="ticks"><li>Run Workflow reuses a saved bot as a step.</li><li>Queues share work between bots and robots, with priority and retries.</li></ul>
+        </div>
+        <div class="ac-try"><p class="ac-kicker">Your turn</p><p>Split your order bot in two: one bot fills the queue, the other processes it.</p></div>
+        <div class="ac-points"><h2>In short</h2><ul><li>Run Workflow reuses a saved bot as a step.</li><li>Queues share work between bots and robots, with priority and retries.</li></ul></div>
+        <nav class="ac-pager">
+          <a href="secrets-login.html"><small>Previous</small>Passwords, sign-in and codes</a>
+          <a class="ac-pager__next" data-done href="quiz.html"><small>Next</small>Take the quiz</a>
+        </nav>
       </article>
-      <div class="pager">
-        <a class="btn btn-ghost" href="secrets-login.html">Previous</a>
-        <a class="btn btn-primary" data-done href="quiz.html">Take the quiz</a>
-      </div>
     </div>
   </main>
   <footer>
     <div class="wrap">
       <div class="foot">
-        <div><img src="../../assets/wordmark.svg" alt="BurqFlow"><p>BurqFlow Academy, by SystemON.</p></div>
+        <div><img src="../../assets/wordmark.svg" alt="BurqFlow"><p>BurqFlow Academy is free and is run by SystemON.</p></div>
         <nav>
-          <a href="../../academy/">Academy</a>
+          <a href="../../academy/">Courses</a>
+          <a href="../../academy/verify.html">Verify a certificate</a>
           <a href="../../download.html">Download</a>
           <a href="../../privacy.html">Privacy</a>
           <a href="mailto:info@systemon.co?subject=BurqFlow%20Academy">info@systemon.co</a>
         </nav>
       </div>
+      <p class="legal">&copy; 2026 SystemON. BurqFlow is a product of SystemON.</p>
     </div>
   </footer>
-  <script src="../../academy/academy.js?v=1" defer></script>
+  <script src="../../academy/academy.js?v=2" defer></script>
 </body>
 </html>

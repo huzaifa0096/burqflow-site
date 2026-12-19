@@ -9,7 +9,7 @@
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="../../assets/favicon.png" type="image/png">
   <link rel="stylesheet" href="../../styles.css?v=7">
-  <link rel="stylesheet" href="../../academy/academy.css?v=1">
+  <link rel="stylesheet" href="../../academy/academy.css?v=2">
   <link rel="canonical" href="https://burqflow.systemon.co/academy/orchestrator/unattended-vm.html">
   <meta property="og:title" content="Unattended robots on a virtual machine - BurqFlow Robots and Orchestrator | BurqFlow Academy">
   <meta property="og:description" content="A robot VM keeps running bots after Remote Desktop is closed and after a restart.">
@@ -17,28 +17,35 @@
   <meta property="og:url" content="https://burqflow.systemon.co/academy/orchestrator/unattended-vm.html">
   <meta property="og:image" content="https://burqflow.systemon.co/assets/shots/designer.png?v=2">
 </head>
-<body data-root="../../">
+<body class="ac">
   <header class="top">
     <div class="wrap">
       <a class="brand" href="../.././" aria-label="BurqFlow by SystemON, home">
         <img class="word" src="../../assets/wordmark.svg" alt="BurqFlow">
+        <span class="brand__sub">Academy</span>
       </a>
       <nav class="nav">
-        <a href="../.././">Home</a>
-        <a href="../../academy/">Academy</a>
-        <a href="../../academy/verify.html">Verify a certificate</a>
+        <a href="../../academy/">Courses</a>
+        <a href="../../academy/#certificates">Certificates</a>
+        <a href="../../academy/verify.html">Verify</a>
+        <a href="../.././">Product</a>
         <a class="btn btn-primary" href="../../download.html">Download</a>
       </nav>
     </div>
   </header>
-  <main class="page academy">
+  <main class="ac-main">
 
-    <div class="wrap lesson" data-lesson="orchestrator/unattended-vm">
-      <p class="crumbs"><a href="../">Academy</a> / <a href="./">BurqFlow Robots and Orchestrator</a> / Lesson 5 of 5</p>
-      <article class="prose">
+    <div class="wrap ac-lesson" data-lesson="orchestrator/unattended-vm">
+      <aside class="ac-side">
+        <a class="ac-side__course" href="./">BurqFlow Robots and Orchestrator</a>
+        <ol class="ac-outline"><li><a href="schedules-triggers.html" data-lesson="orchestrator/schedules-triggers"><span class="ac-dot">1</span><span>Schedules and triggers</span></a></li><li><a href="monitor-alerts.html" data-lesson="orchestrator/monitor-alerts"><span class="ac-dot">2</span><span>Watch runs and get alerts</span></a></li><li><a href="users-audit.html" data-lesson="orchestrator/users-audit"><span class="ac-dot">3</span><span>Users, roles and the audit log</span></a></li><li><a href="orchestrator-robots.html" data-lesson="orchestrator/orchestrator-robots"><span class="ac-dot">4</span><span>Orchestrator and robot PCs</span></a></li><li><a href="unattended-vm.html" data-lesson="orchestrator/unattended-vm" aria-current="page"><span class="ac-dot">5</span><span>Unattended robots on a virtual machine</span></a></li><li><a href="quiz.html"><span class="ac-dot"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 10.5 3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Quiz and certificate</span></a></li></ol>
+      </aside>
+      <article class="ac-article">
+        <p class="ac-kicker">Lesson 5 of 5 &nbsp;/&nbsp; 20 min</p>
         <h1>Unattended robots on a virtual machine</h1>
-        <p class="goal"><b>You will:</b> A robot VM keeps running bots after Remote Desktop is closed and after a restart. <span class="muted">· 20 min</span></p>
+        <p class="ac-goal">A robot VM keeps running bots after Remote Desktop is closed and after a restart.</p>
         
+        <div class="ac-prose">
         <p>Bots that use the screen need an unlocked Windows session. On a robot PC or VM, open <b>Robots</b> and use the card <b>Bots on a VM or unattended PC</b>. Every setting is off until an administrator turns it on.</p>
 <ul>
   <li><b>Keep bots running when Remote Desktop is closed</b>: when you close Remote Desktop, Windows normally locks the session. With this on, the session goes back to the PC's own screen, unlocked, and the bots carry on.</li>
@@ -46,29 +53,31 @@
   <li><b>Separate session for bots (Picture-in-Picture)</b>: screen bots run in their own Windows desktop of the same user, in a window you can watch or put aside, so you keep working on your PC.</li>
 </ul>
 <p>Use a separate Windows account for the robot, on a PC or VM that only the team can reach. The first two settings need an Unattended licence. Separate session needs Windows 10 or 11 Pro or Enterprise, or Windows Server.</p>
-        <div class="try"><b>Try it</b><p>On a test VM, turn on the first two settings, close Remote Desktop while a bot runs, then restart the VM and check that BurqFlow starts by itself.</p></div>
-        <h2>Remember</h2>
-        <ul class="ticks"><li>Closing Remote Desktop normally locks the session; BurqFlow can hand it back to the screen.</li><li>Sign in by itself keeps robots working after a restart.</li><li>Separate session lets screen bots run while you keep working.</li></ul>
+        </div>
+        <div class="ac-try"><p class="ac-kicker">Your turn</p><p>On a test VM, turn on the first two settings, close Remote Desktop while a bot runs, then restart the VM and check that BurqFlow starts by itself.</p></div>
+        <div class="ac-points"><h2>In short</h2><ul><li>Closing Remote Desktop normally locks the session; BurqFlow can hand it back to the screen.</li><li>Sign in by itself keeps robots working after a restart.</li><li>Separate session lets screen bots run while you keep working.</li></ul></div>
+        <nav class="ac-pager">
+          <a href="orchestrator-robots.html"><small>Previous</small>Orchestrator and robot PCs</a>
+          <a class="ac-pager__next" data-done href="quiz.html"><small>Next</small>Take the quiz</a>
+        </nav>
       </article>
-      <div class="pager">
-        <a class="btn btn-ghost" href="orchestrator-robots.html">Previous</a>
-        <a class="btn btn-primary" data-done href="quiz.html">Take the quiz</a>
-      </div>
     </div>
   </main>
   <footer>
     <div class="wrap">
       <div class="foot">
-        <div><img src="../../assets/wordmark.svg" alt="BurqFlow"><p>BurqFlow Academy, by SystemON.</p></div>
+        <div><img src="../../assets/wordmark.svg" alt="BurqFlow"><p>BurqFlow Academy is free and is run by SystemON.</p></div>
         <nav>
-          <a href="../../academy/">Academy</a>
+          <a href="../../academy/">Courses</a>
+          <a href="../../academy/verify.html">Verify a certificate</a>
           <a href="../../download.html">Download</a>
           <a href="../../privacy.html">Privacy</a>
           <a href="mailto:info@systemon.co?subject=BurqFlow%20Academy">info@systemon.co</a>
         </nav>
       </div>
+      <p class="legal">&copy; 2026 SystemON. BurqFlow is a product of SystemON.</p>
     </div>
   </footer>
-  <script src="../../academy/academy.js?v=1" defer></script>
+  <script src="../../academy/academy.js?v=2" defer></script>
 </body>
 </html>
