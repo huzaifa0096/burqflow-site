@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BurqFlow Foundation quiz | BurqFlow Academy</title>
+  <meta name="description" content="Quiz for the BurqFlow Foundation course.">
+  <meta name="theme-color" content="#070a12">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="../../styles.css?v=7">
+  <link rel="stylesheet" href="../../academy/academy.css?v=1">
+  <link rel="canonical" href="https://burqflow.systemon.co/academy/foundation/quiz.html">
+  <meta property="og:title" content="BurqFlow Foundation quiz | BurqFlow Academy">
+  <meta property="og:description" content="Quiz for the BurqFlow Foundation course.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://burqflow.systemon.co/academy/foundation/quiz.html">
+  <meta property="og:image" content="https://burqflow.systemon.co/assets/shots/designer.png?v=2">
+</head>
+<body data-root="../../">
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="../.././" aria-label="BurqFlow by SystemON, home">
+        <img class="word" src="../../assets/wordmark.svg" alt="BurqFlow">
+      </a>
+      <nav class="nav">
+        <a href="../.././">Home</a>
+        <a href="../../academy/">Academy</a>
+        <a href="../../academy/verify.html">Verify a certificate</a>
+        <a class="btn btn-primary" href="../../download.html">Download</a>
+      </nav>
+    </div>
+  </header>
+  <main class="page academy">
+
+    <div class="wrap prose">
+      <p class="crumbs"><a href="../">Academy</a> / <a href="./">BurqFlow Foundation</a> / Quiz</p>
+      <h1>BurqFlow Foundation: quiz</h1>
+      <p class="lead">10 questions. Score 80% or more to get your certificate of completion. You can try again as often as you like.</p>
+      <form class="quiz" data-course="foundation" data-title="BurqFlow Foundation" data-pass="80" data-answers='[0, 1, 2, 0, 1, 0, 1, 1, 0, 1]'>
+        
+        <fieldset class="q"><legend>1. Where does BurqFlow keep your bots and files?</legend><label><input type="radio" name="q1" value="0" required> On your own PC</label><label><input type="radio" name="q1" value="1" required> On SystemON&#x27;s servers</label><label><input type="radio" name="q1" value="2" required> In a public cloud</label></fieldset>
+        <fieldset class="q"><legend>2. Which setting shows the value of a variable named total?</legend><label><input type="radio" name="q2" value="0" required> {total}</label><label><input type="radio" name="q2" value="1" required> ${total}</label><label><input type="radio" name="q2" value="2" required> $total$</label></fieldset>
+        <fieldset class="q"><legend>3. Where should a password for an email account be kept?</legend><label><input type="radio" name="q3" value="0" required> In a Set Variable step</label><label><input type="radio" name="q3" value="1" required> In the step&#x27;s settings</label><label><input type="radio" name="q3" value="2" required> In the Secrets vault, used as ${secret(&#x27;name&#x27;)}</label></fieldset>
+        <fieldset class="q"><legend>4. Which step runs its inner steps once for every row of a table?</legend><label><input type="radio" name="q4" value="0" required> For Each Row</label><label><input type="radio" name="q4" value="1" required> If</label><label><input type="radio" name="q4" value="2" required> Retry</label></fieldset>
+        <fieldset class="q"><legend>5. Read Excel has headers turned on. How do you read the Amount cell of the current row?</legend><label><input type="radio" name="q5" value="0" required> ${row[Amount]}</label><label><input type="radio" name="q5" value="1" required> ${row[&#x27;Amount&#x27;]}</label><label><input type="radio" name="q5" value="2" required> row.Amount</label></fieldset>
+        <fieldset class="q"><legend>6. What is the difference between Run and Debug?</legend><label><input type="radio" name="q6" value="0" required> Debug stops on breakpoints</label><label><input type="radio" name="q6" value="1" required> Run is faster for Excel</label><label><input type="radio" name="q6" value="2" required> There is no difference</label></fieldset>
+        <fieldset class="q"><legend>7. What does Check bot do?</legend><label><input type="radio" name="q7" value="0" required> Runs the bot twice</label><label><input type="radio" name="q7" value="1" required> Looks for mistakes such as required settings left empty</label><label><input type="radio" name="q7" value="2" required> Sends the bot to SystemON</label></fieldset>
+        <fieldset class="q"><legend>8. Steps and Canvas in the designer are…</legend><label><input type="radio" name="q8" value="0" required> Two different bots</label><label><input type="radio" name="q8" value="1" required> Two views of the same bot</label><label><input type="radio" name="q8" value="2" required> The test and live versions</label></fieldset>
+        <fieldset class="q"><legend>9. Where can you see what a bot did in a run you did not watch?</legend><label><input type="radio" name="q9" value="0" required> Run History on the Monitor tab</label><label><input type="radio" name="q9" value="1" required> The Activities list</label><label><input type="radio" name="q9" value="2" required> The Variables window</label></fieldset>
+        <fieldset class="q"><legend>10. What happens to earlier versions when you save a bot?</legend><label><input type="radio" name="q10" value="0" required> They are deleted</label><label><input type="radio" name="q10" value="1" required> They are kept, so a change can be undone</label><label><input type="radio" name="q10" value="2" required> They are emailed to you</label></fieldset>
+        <button class="btn btn-primary" type="submit">Check my answers</button>
+      </form>
+      <div class="result" hidden></div>
+      <noscript><p>The quiz needs JavaScript.</p></noscript>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <div class="foot">
+        <div><img src="../../assets/wordmark.svg" alt="BurqFlow"><p>BurqFlow Academy, by SystemON.</p></div>
+        <nav>
+          <a href="../../academy/">Academy</a>
+          <a href="../../download.html">Download</a>
+          <a href="../../privacy.html">Privacy</a>
+          <a href="mailto:info@systemon.co?subject=BurqFlow%20Academy">info@systemon.co</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+  <script src="../../academy/academy.js?v=1" defer></script>
+</body>
+</html>

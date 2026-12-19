@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Automate a Windows application - BurqFlow Developer | BurqFlow Academy</title>
+  <meta name="description" content="Your bot types into and clicks a Windows application by its controls, not by screen position.">
+  <meta name="theme-color" content="#070a12">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="../../styles.css?v=7">
+  <link rel="stylesheet" href="../../academy/academy.css?v=1">
+  <link rel="canonical" href="https://burqflow.systemon.co/academy/developer/desktop.html">
+  <meta property="og:title" content="Automate a Windows application - BurqFlow Developer | BurqFlow Academy">
+  <meta property="og:description" content="Your bot types into and clicks a Windows application by its controls, not by screen position.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://burqflow.systemon.co/academy/developer/desktop.html">
+  <meta property="og:image" content="https://burqflow.systemon.co/assets/shots/designer.png?v=2">
+</head>
+<body data-root="../../">
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="../.././" aria-label="BurqFlow by SystemON, home">
+        <img class="word" src="../../assets/wordmark.svg" alt="BurqFlow">
+      </a>
+      <nav class="nav">
+        <a href="../.././">Home</a>
+        <a href="../../academy/">Academy</a>
+        <a href="../../academy/verify.html">Verify a certificate</a>
+        <a class="btn btn-primary" href="../../download.html">Download</a>
+      </nav>
+    </div>
+  </header>
+  <main class="page academy">
+
+    <div class="wrap lesson" data-lesson="developer/desktop">
+      <p class="crumbs"><a href="../">Academy</a> / <a href="./">BurqFlow Developer</a> / Lesson 2 of 6</p>
+      <article class="prose">
+        <h1>Automate a Windows application</h1>
+        <p class="goal"><b>You will:</b> Your bot types into and clicks a Windows application by its controls, not by screen position. <span class="muted">· 25 min</span></p>
+        
+        <ol class="steps">
+  <li>Add <b>Open Application</b> with the program's path, then <b>Focus Window</b> with its title.</li>
+  <li>Add <b>Set Control Text</b>. Click <b>Indicate element</b> and point at the text box in the application.</li>
+  <li>Add <b>Click Control</b> for a button the same way.</li>
+  <li>Use <b>Get Control Text</b> or <b>Read Control Table</b> to read results back into variables.</li>
+  <li>Use <b>Wait Control Gone</b> when the application shows a “please wait” window.</li>
+</ol>
+<p>Desktop steps find a control by its name, id and type inside its window. They keep working when the window moves or the screen size changes. SAP GUI and Java applications have their own steps.</p>
+<p>Use <b>Click Image</b> or the mouse and keyboard steps only when an application has no readable controls.</p>
+<p>Desktop and mouse steps need an unlocked Windows session. The Orchestrator course shows how robot PCs keep one.</p>
+        <div class="try"><b>Try it</b><p>Automate Notepad: open it, type two lines with Set Control Text and read them back with Get Control Text.</p></div>
+        <h2>Remember</h2>
+        <ul class="ticks"><li>Indicate element records which control to use.</li><li>Controls are found by name and id, not by screen position.</li><li>Screen steps need an unlocked Windows session.</li></ul>
+      </article>
+      <div class="pager">
+        <a class="btn btn-ghost" href="web.html">Previous</a>
+        <a class="btn btn-primary" data-done href="recorder.html">Next: Record a bot</a>
+      </div>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <div class="foot">
+        <div><img src="../../assets/wordmark.svg" alt="BurqFlow"><p>BurqFlow Academy, by SystemON.</p></div>
+        <nav>
+          <a href="../../academy/">Academy</a>
+          <a href="../../download.html">Download</a>
+          <a href="../../privacy.html">Privacy</a>
+          <a href="mailto:info@systemon.co?subject=BurqFlow%20Academy">info@systemon.co</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+  <script src="../../academy/academy.js?v=1" defer></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sub-bots and work queues - BurqFlow Developer | BurqFlow Academy</title>
+  <meta name="description" content="You split a large process into small bots and share work through a queue.">
+  <meta name="theme-color" content="#070a12">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="../../styles.css?v=7">
+  <link rel="stylesheet" href="../../academy/academy.css?v=1">
+  <link rel="canonical" href="https://burqflow.systemon.co/academy/developer/subbots-queues.html">
+  <meta property="og:title" content="Sub-bots and work queues - BurqFlow Developer | BurqFlow Academy">
+  <meta property="og:description" content="You split a large process into small bots and share work through a queue.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://burqflow.systemon.co/academy/developer/subbots-queues.html">
+  <meta property="og:image" content="https://burqflow.systemon.co/assets/shots/designer.png?v=2">
+</head>
+<body data-root="../../">
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="../.././" aria-label="BurqFlow by SystemON, home">
+        <img class="word" src="../../assets/wordmark.svg" alt="BurqFlow">
+      </a>
+      <nav class="nav">
+        <a href="../.././">Home</a>
+        <a href="../../academy/">Academy</a>
+        <a href="../../academy/verify.html">Verify a certificate</a>
+        <a class="btn btn-primary" href="../../download.html">Download</a>
+      </nav>
+    </div>
+  </header>
+  <main class="page academy">
+
+    <div class="wrap lesson" data-lesson="developer/subbots-queues">
+      <p class="crumbs"><a href="../">Academy</a> / <a href="./">BurqFlow Developer</a> / Lesson 6 of 6</p>
+      <article class="prose">
+        <h1>Sub-bots and work queues</h1>
+        <p class="goal"><b>You will:</b> You split a large process into small bots and share work through a queue. <span class="muted">· 20 min</span></p>
+        
+        <p><b>Run Workflow</b> runs another saved bot as one step. Pass values in <b>variables</b>; its final variables come back in <code>${subflow}</code>. Keep one job per bot, such as “sign in” or “enter one order”, and reuse them.</p>
+<p>A <b>work queue</b> holds items waiting to be done:</p>
+<ol class="steps">
+  <li>A first bot reads the orders and adds one item per order with <b>Add Queue Items</b>.</li>
+  <li>A second bot loops: <b>Get Next Queue Item</b>, does the work, then <b>Set Queue Item Status</b> to done or failed.</li>
+  <li>Failed items can be tried again. Items with a higher priority go first.</li>
+</ol>
+<p>Several robots can take items from the same queue, so the work is shared and no item is done twice.</p>
+        <div class="try"><b>Try it</b><p>Split your order bot in two: one bot fills the queue, the other processes it.</p></div>
+        <h2>Remember</h2>
+        <ul class="ticks"><li>Run Workflow reuses a saved bot as a step.</li><li>Queues share work between bots and robots, with priority and retries.</li></ul>
+      </article>
+      <div class="pager">
+        <a class="btn btn-ghost" href="secrets-login.html">Previous</a>
+        <a class="btn btn-primary" data-done href="quiz.html">Take the quiz</a>
+      </div>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <div class="foot">
+        <div><img src="../../assets/wordmark.svg" alt="BurqFlow"><p>BurqFlow Academy, by SystemON.</p></div>
+        <nav>
+          <a href="../../academy/">Academy</a>
+          <a href="../../download.html">Download</a>
+          <a href="../../privacy.html">Privacy</a>
+          <a href="mailto:info@systemon.co?subject=BurqFlow%20Academy">info@systemon.co</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+  <script src="../../academy/academy.js?v=1" defer></script>
+</body>
+</html>

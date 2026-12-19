@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Variables and expressions - BurqFlow Foundation | BurqFlow Academy</title>
+  <meta name="description" content="You can keep values in variables and use them in any setting with ${...}.">
+  <meta name="theme-color" content="#070a12">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="../../styles.css?v=7">
+  <link rel="stylesheet" href="../../academy/academy.css?v=1">
+  <link rel="canonical" href="https://burqflow.systemon.co/academy/foundation/variables.html">
+  <meta property="og:title" content="Variables and expressions - BurqFlow Foundation | BurqFlow Academy">
+  <meta property="og:description" content="You can keep values in variables and use them in any setting with ${...}.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://burqflow.systemon.co/academy/foundation/variables.html">
+  <meta property="og:image" content="https://burqflow.systemon.co/assets/shots/designer.png?v=2">
+</head>
+<body data-root="../../">
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="../.././" aria-label="BurqFlow by SystemON, home">
+        <img class="word" src="../../assets/wordmark.svg" alt="BurqFlow">
+      </a>
+      <nav class="nav">
+        <a href="../.././">Home</a>
+        <a href="../../academy/">Academy</a>
+        <a href="../../academy/verify.html">Verify a certificate</a>
+        <a class="btn btn-primary" href="../../download.html">Download</a>
+      </nav>
+    </div>
+  </header>
+  <main class="page academy">
+
+    <div class="wrap lesson" data-lesson="foundation/variables">
+      <p class="crumbs"><a href="../">Academy</a> / <a href="./">BurqFlow Foundation</a> / Lesson 4 of 6</p>
+      <article class="prose">
+        <h1>Variables and expressions</h1>
+        <p class="goal"><b>You will:</b> You can keep values in variables and use them in any setting with ${...}. <span class="muted">· 15 min</span></p>
+        
+        <p>A <b>variable</b> is a named box that holds a value while the bot runs: a number, some text, a list or a whole table.</p>
+<p>To use a value in a setting, write it inside <code>${...}</code>:</p>
+<ul>
+  <li><code>${count}</code> gives the value of <code>count</code> itself, such as the number 3.</li>
+  <li><code>Total: ${count * 2} items</code> mixes text and a value. The result is always text.</li>
+  <li><code>${name.upper()}</code>, <code>${len(rows)}</code> and <code>${row['Amount']}</code> are also allowed.</li>
+</ul>
+<p>Open <b>Variables</b> at the top to give a bot starting values, for example a folder path that you change in one place. Steps such as <b>Read Excel</b> put their result into a variable named by <b>result_var</b>.</p>
+<p>Passwords never belong in a variable or a setting. Keep them in the encrypted <b>Secrets (Vault)</b> on the Monitor tab and write <code>${secret('mail')}</code>. You will do this in the Developer course.</p>
+        <div class="try"><b>Try it</b><p>Add a variable <code>customer</code> with the value <code>Ali</code> in Variables. Log <code>Dear ${customer}, your order is ready</code>.</p></div>
+        <h2>Remember</h2>
+        <ul class="ticks"><li>Values go inside ${...}.</li><li>A setting that is only ${...} keeps the value&#x27;s type; mixed text becomes text.</li><li>Passwords go in Secrets, not in variables.</li></ul>
+      </article>
+      <div class="pager">
+        <a class="btn btn-ghost" href="first-bot.html">Previous</a>
+        <a class="btn btn-primary" data-done href="excel-files.html">Next: Excel and files</a>
+      </div>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <div class="foot">
+        <div><img src="../../assets/wordmark.svg" alt="BurqFlow"><p>BurqFlow Academy, by SystemON.</p></div>
+        <nav>
+          <a href="../../academy/">Academy</a>
+          <a href="../../download.html">Download</a>
+          <a href="../../privacy.html">Privacy</a>
+          <a href="mailto:info@systemon.co?subject=BurqFlow%20Academy">info@systemon.co</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+  <script src="../../academy/academy.js?v=1" defer></script>
+</body>
+</html>

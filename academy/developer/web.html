@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Automate a website - BurqFlow Developer | BurqFlow Academy</title>
+  <meta name="description" content="Your bot opens a website, signs in, fills a form and reads a table.">
+  <meta name="theme-color" content="#070a12">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="../../styles.css?v=7">
+  <link rel="stylesheet" href="../../academy/academy.css?v=1">
+  <link rel="canonical" href="https://burqflow.systemon.co/academy/developer/web.html">
+  <meta property="og:title" content="Automate a website - BurqFlow Developer | BurqFlow Academy">
+  <meta property="og:description" content="Your bot opens a website, signs in, fills a form and reads a table.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://burqflow.systemon.co/academy/developer/web.html">
+  <meta property="og:image" content="https://burqflow.systemon.co/assets/shots/designer.png?v=2">
+</head>
+<body data-root="../../">
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="../.././" aria-label="BurqFlow by SystemON, home">
+        <img class="word" src="../../assets/wordmark.svg" alt="BurqFlow">
+      </a>
+      <nav class="nav">
+        <a href="../.././">Home</a>
+        <a href="../../academy/">Academy</a>
+        <a href="../../academy/verify.html">Verify a certificate</a>
+        <a class="btn btn-primary" href="../../download.html">Download</a>
+      </nav>
+    </div>
+  </header>
+  <main class="page academy">
+
+    <div class="wrap lesson" data-lesson="developer/web">
+      <p class="crumbs"><a href="../">Academy</a> / <a href="./">BurqFlow Developer</a> / Lesson 1 of 6</p>
+      <article class="prose">
+        <h1>Automate a website</h1>
+        <p class="goal"><b>You will:</b> Your bot opens a website, signs in, fills a form and reads a table. <span class="muted">· 25 min</span></p>
+        
+        <ol class="steps">
+  <li>Add <b>Open Browser</b>. Set <b>url</b> to the site and turn <b>headless</b> off while you build, so you can watch.</li>
+  <li>Add <b>Type Text</b> for each field. In <b>selector</b>, point at the field: BurqFlow fills in the selector for you.</li>
+  <li>Add <b>Click Element</b> for the button.</li>
+  <li>Add <b>Wait For Selector</b> for something that only appears on the next page, so the bot waits for it to load.</li>
+  <li>Add <b>Extract Table</b> to read a table on the page into a variable, then write it with <b>Write Excel</b>.</li>
+  <li>End with <b>Close Browser</b>.</li>
+</ol>
+<p>A <b>selector</b> tells the bot which element to use. A good one depends on something that does not change, such as an id, a name or the label text, not on the position of the element on the page.</p>
+<p>Turn <b>headless</b> on when the bot is finished. It then runs without a visible window, and you can keep working.</p>
+        <div class="try"><b>Try it</b><p>Build a bot that opens a site with a search box, searches for a word and logs the title of the result page with <b>Get Title</b>.</p></div>
+        <h2>Remember</h2>
+        <ul class="ticks"><li>Wait for the next page before you use it.</li><li>Selectors based on ids, names or labels survive page changes.</li><li>Headless web bots do not need the screen.</li></ul>
+      </article>
+      <div class="pager">
+        <a class="btn btn-ghost" href="./">Course</a>
+        <a class="btn btn-primary" data-done href="desktop.html">Next: Automate a Windows application</a>
+      </div>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <div class="foot">
+        <div><img src="../../assets/wordmark.svg" alt="BurqFlow"><p>BurqFlow Academy, by SystemON.</p></div>
+        <nav>
+          <a href="../../academy/">Academy</a>
+          <a href="../../download.html">Download</a>
+          <a href="../../privacy.html">Privacy</a>
+          <a href="mailto:info@systemon.co?subject=BurqFlow%20Academy">info@systemon.co</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+  <script src="../../academy/academy.js?v=1" defer></script>
+</body>
+</html>
