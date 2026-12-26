@@ -173,6 +173,10 @@
     }
   }
 
+  // the page's policy allows no inline onclick
+  var printer = document.querySelector('[data-print]');
+  if (printer) printer.addEventListener('click', function () { window.print(); });
+
   // phone menu, as on the rest of the site
   var top = document.querySelector('.top');
   if (top && !top.querySelector('.menu')) {

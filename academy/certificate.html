@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://raw.githubusercontent.com/huzaifa0096/burqflow-site/; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Certificate of completion | BurqFlow Academy</title>
   <meta name="description" content="Your BurqFlow Academy certificate of completion.">
@@ -36,7 +38,7 @@
   <main class="ac-main">
 
     <div class="wrap ac-cert-page">
-      <div class="ac-cert-tools"><a class="ac-link back" href="./">Back to the Academy</a><button class="btn btn-primary" type="button" onclick="print()">Save as PDF</button></div>
+      <div class="ac-cert-tools"><a class="ac-link back" href="./">Back to the Academy</a><button class="btn btn-primary" type="button" data-print>Save as PDF</button></div>
       <div class="cert" id="cert" hidden>
         <div class="cert__top"><img class="cert__logo" src="../assets/wordmark.svg" alt="BurqFlow"><span class="cert__no">No. <span data-f="id"></span></span></div>
         <p class="cert__kind">Certificate of completion</p>
@@ -63,6 +65,6 @@
       <p class="legal">&copy; 2026 SystemON. BurqFlow is a product of SystemON.</p>
     </div>
   </footer>
-  <script src="../academy/academy.js?v=2" defer></script>
+  <script src="../academy/academy.js?v=3" defer></script>
 </body>
 </html>
